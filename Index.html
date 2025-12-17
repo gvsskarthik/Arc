@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arc Card Carousel</title>
+<style>
+body {
+    background: #e0e5ec;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* VIEWPORT (half circle only visible) */
+.viewport {
+    width: 600px;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ROTATING ARC */
+.arc {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    bottom: -300px;
+    left: 0;
+    transform-origin: center center;
+    transition: transform 0.6s ease;
+}
+
+/* CARD WRAPPER */
+.card {
+    width: 120px;
+    height: 160px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    cursor: pointer;
+}
+
+/* CARD INNER */
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+/* FLIP */
+.card.flip .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* FRONT & BACK */
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* FRONT */
+.card-front {
+    background: #e0e5ec;
+    box-shadow: 8px 8px 16px #a3b1c6,
+               -8px -8px 16px #ffffff;
+}
+
+/* BACK */
+.card-back {
+    background: #4a6cf7;
+    color: #fff;
+    transform: rotateY(180deg);
+}
+
+/* BUTTONS */
+.controls {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+}
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    margin: 0 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="viewport">
+    <div class="arc" id="arc">
+
+        <!-- CARD 1 -->
+        <div class="card" style="transform: rotate(-60deg) translateY(-300px);" onclick="flip(this)">
+            <div class="card-inner">
+                <div class="card-face card-front">Card 1</div>
+                <div class="card-face card-back">Data 1</div>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="card" style="transform: rotate(-30deg) translateY(-300px);" onclick="flip(this)">
+            <div class="card-inner">
+                <div class="card-face card-front">Card 2</div>
+                <div class="card-face card-back">Data 2</div>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card" style="transform: rotate(0deg) translateY(-300px);" onclick="flip(this)">
+            <div class="card-inner">
+                <div class="card-face card-front">Card 3</div>
+                <div class="card-face card-back">Data 3</div>
+            </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="card" style="transform: rotate(30deg) translateY(-300px);" onclick="flip(this)">
+            <div class="card-inner">
+                <div class="card-face card-front">Card 4</div>
+                <div class="card-face card-back">Data 4</div>
+            </div>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="card" style="transform: rotate(60deg) translateY(-300px);" onclick="flip(this)">
+            <div class="card-inner">
+                <div class="card-face card-front">Card 5</div>
+                <div class="card-face card-back">Data 5</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button onclick="rotateLeft()">◀ Left</button>
+        <button onclick="rotateRight()">Right ▶</button>
+    </div>
+</div>
+
+<script>
+let angle = 0;
+const arc = document.getElementById("arc");
+
+function rotateLeft() {
+    angle += 20;
+    arc.style.transform = `rotate(${angle}deg)`;
+}
+
+function rotateRight() {
+    angle -= 20;
+    arc.style.transform = `rotate(${angle}deg)`;
+}
+
+function flip(card) {
+    card.classList.toggle("flip");
+}
+</script>
+
+</body>
+</html>
